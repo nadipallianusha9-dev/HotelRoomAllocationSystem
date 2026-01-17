@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Listing - Hotel Booking</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .filter-section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        .filter-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .filter-row button {
+            grid-column: 1 / -1;
+        }
+        .room-card {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .room-card-img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .room-card-content {
+            flex: 1;
+        }
+        .room-features {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        .feature-tag {
+            background: #e8f4f8;
+            padding: 0.25rem 0.75rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+        .room-card {
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .room-card[style*="display: none"] {
+            display: none !important;
+        }
+        #noResultsMessage {
+            padding: 3rem;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        @media (max-width: 768px) {
+            .room-card {
+                flex-direction: column;
+            }
+            .room-card-img {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Hotel<span>Booking</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html" class="btn btn-primary">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="mt-2 mb-2">Available Rooms</h1>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <h3 class="mb-2">Filter Rooms</h3>
+            <form class="filter-row" id="filterForm">
+                <select id="filterType">
+                    <option value="">All Room Types</option>
+                    <option value="standard">Standard</option>
+                    <option value="deluxe">Deluxe</option>
+                    <option value="suite">Suite</option>
+                    <option value="family">Family</option>
+                    <option value="presidential">Presidential</option>
+                </select>
+                <select id="filterPrice">
+                    <option value="">All Prices</option>
+                    <option value="0-100">$0 - $100</option>
+                    <option value="100-200">$100 - $200</option>
+                    <option value="200-500">$200 - $500</option>
+                    <option value="500+">$500+</option>
+                </select>
+                <select id="filterGuests">
+                    <option value="">All Guest Capacities</option>
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4+ Guests</option>
+                </select>
+                <select id="filterAmenity">
+                    <option value="">All Amenities</option>
+                    <option value="wifi">WiFi</option>
+                    <option value="ac">Air Conditioning</option>
+                    <option value="tv">TV</option>
+                    <option value="balcony">Balcony</option>
+                    <option value="minibar">Minibar</option>
+                    <option value="jacuzzi">Jacuzzi</option>
+                </select>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="button" id="applyFiltersBtn" class="btn btn-primary">Apply Filters</button>
+                    <button type="button" id="clearFiltersBtn" class="btn btn-secondary">Clear Filters</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Room Listings -->
+        <div class="room-listings" id="roomListings">
+            <div class="card room-card" data-type="deluxe" data-price="120" data-guests="2" data-amenities="wifi,ac,tv,balcony">
+                <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&h=400&fit=crop" alt="Deluxe Room" class="room-card-img">
+                <div class="room-card-content">
+                    <h2 class="card-title">Deluxe Room</h2>
+                    <p class="card-text">Spacious and elegantly designed room with modern amenities, perfect for a comfortable stay. Features a king-size bed, city view, and premium furnishings.</p>
+                    <div class="room-features">
+                        <span class="feature-tag">WiFi</span>
+                        <span class="feature-tag">AC</span>
+                        <span class="feature-tag">TV</span>
+                        <span class="feature-tag">Balcony</span>
+                        <span class="feature-tag">Max 2 Guests</span>
+                    </div>
+                    <div class="d-flex justify-between align-center">
+                        <div class="price">$120/night</div>
+                        <a href="room-details.html?id=1" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card room-card" data-type="suite" data-price="250" data-guests="4" data-amenities="wifi,ac,tv,minibar">
+                <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&h=400&fit=crop" alt="Executive Suite" class="room-card-img">
+                <div class="room-card-content">
+                    <h2 class="card-title">Executive Suite</h2>
+                    <p class="card-text">Luxurious suite with separate living area, ideal for business travelers or extended stays. Includes premium amenities and stunning city views.</p>
+                    <div class="room-features">
+                        <span class="feature-tag">WiFi</span>
+                        <span class="feature-tag">AC</span>
+                        <span class="feature-tag">TV</span>
+                        <span class="feature-tag">Minibar</span>
+                        <span class="feature-tag">Max 4 Guests</span>
+                    </div>
+                    <div class="d-flex justify-between align-center">
+                        <div class="price">$250/night</div>
+                        <a href="room-details.html?id=2" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card room-card" data-type="standard" data-price="80" data-guests="2" data-amenities="wifi,ac,tv">
+                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&h=400&fit=crop" alt="Standard Room" class="room-card-img">
+                <div class="room-card-content">
+                    <h2 class="card-title">Standard Room</h2>
+                    <p class="card-text">Comfortable and affordable room with all essential amenities. Perfect for budget-conscious travelers seeking quality accommodation.</p>
+                    <div class="room-features">
+                        <span class="feature-tag">WiFi</span>
+                        <span class="feature-tag">AC</span>
+                        <span class="feature-tag">TV</span>
+                        <span class="feature-tag">Max 2 Guests</span>
+                    </div>
+                    <div class="d-flex justify-between align-center">
+                        <div class="price">$80/night</div>
+                        <a href="room-details.html?id=3" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card room-card" data-type="family" data-price="150" data-guests="4" data-amenities="wifi,ac,tv">
+                <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=600&h=400&fit=crop" alt="Family Room" class="room-card-img">
+                <div class="room-card-content">
+                    <h2 class="card-title">Family Room</h2>
+                    <p class="card-text">Spacious room designed for families, featuring multiple beds and extra space. Includes child-friendly amenities and safety features.</p>
+                    <div class="room-features">
+                        <span class="feature-tag">WiFi</span>
+                        <span class="feature-tag">AC</span>
+                        <span class="feature-tag">TV</span>
+                        <span class="feature-tag">Extra Beds</span>
+                        <span class="feature-tag">Max 4 Guests</span>
+                    </div>
+                    <div class="d-flex justify-between align-center">
+                        <div class="price">$150/night</div>
+                        <a href="room-details.html?id=4" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card room-card" data-type="presidential" data-price="500" data-guests="4" data-amenities="wifi,ac,tv,minibar,jacuzzi,balcony">
+                <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=600&h=400&fit=crop" alt="Presidential Suite" class="room-card-img">
+                <div class="room-card-content">
+                    <h2 class="card-title">Presidential Suite</h2>
+                    <p class="card-text">Ultra-luxurious suite with premium amenities, private balcony, and exclusive services. The ultimate in comfort and elegance.</p>
+                    <div class="room-features">
+                        <span class="feature-tag">WiFi</span>
+                        <span class="feature-tag">AC</span>
+                        <span class="feature-tag">TV</span>
+                        <span class="feature-tag">Minibar</span>
+                        <span class="feature-tag">Jacuzzi</span>
+                        <span class="feature-tag">Max 4 Guests</span>
+                    </div>
+                    <div class="d-flex justify-between align-center">
+                        <div class="price">$500/night</div>
+                        <a href="room-details.html?id=5" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Hotel Booking</h3>
+                <p>Your trusted partner for comfortable stays</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="rooms.html">Rooms</a></p>
+                <p><a href="contact.html">Contact</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: info@hotelbooking.com</p>
+                <p>Phone: +1 234 567 8900</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Hotel Booking System. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        // Make functions globally accessible
+        window.applyFilters = function() {
+            try {
+                // Get filter values
+                const typeSelect = document.getElementById('filterType');
+                const priceSelect = document.getElementById('filterPrice');
+                const guestsSelect = document.getElementById('filterGuests');
+                const amenitySelect = document.getElementById('filterAmenity');
+                
+                if (!typeSelect || !priceSelect || !guestsSelect || !amenitySelect) {
+                    console.error('Filter elements not found');
+                    return false;
+                }
+                
+                const typeFilter = typeSelect.value.trim();
+                const priceFilter = priceSelect.value.trim();
+                const guestsFilter = guestsSelect.value.trim();
+                const amenityFilter = amenitySelect.value.trim();
+                
+                // Get all room cards
+                const roomCards = document.querySelectorAll('.room-card');
+                if (roomCards.length === 0) {
+                    console.error('No room cards found');
+                    return false;
+                }
+                
+                let visibleCount = 0;
+                
+                // Reset all cards to visible state first
+                roomCards.forEach(card => {
+                    // Remove any existing inline style
+                    card.removeAttribute('style');
+                    // Set to flex to make visible
+                    card.style.setProperty('display', 'flex', 'important');
+                });
+                
+                // Small delay to ensure DOM is updated
+                setTimeout(function() {
+                    // Now apply filters
+                    roomCards.forEach(card => {
+                        let shouldShow = true;
+                        
+                        // Filter by type
+                        if (typeFilter) {
+                            const roomType = card.getAttribute('data-type');
+                            if (roomType !== typeFilter) {
+                                shouldShow = false;
+                            }
+                        }
+                        
+                        // Filter by price
+                        if (shouldShow && priceFilter) {
+                            const price = parseInt(card.getAttribute('data-price')) || 0;
+                            if (priceFilter === '0-100') {
+                                if (price > 100) shouldShow = false;
+                            } else if (priceFilter === '100-200') {
+                                if (price < 100 || price > 200) shouldShow = false;
+                            } else if (priceFilter === '200-500') {
+                                if (price < 200 || price > 500) shouldShow = false;
+                            } else if (priceFilter === '500+') {
+                                if (price < 500) shouldShow = false;
+                            }
+                        }
+                        
+                        // Filter by guests
+                        if (shouldShow && guestsFilter) {
+                            const maxGuests = parseInt(card.getAttribute('data-guests')) || 0;
+                            const filterGuests = parseInt(guestsFilter) || 0;
+                            if (maxGuests < filterGuests) {
+                                shouldShow = false;
+                            }
+                        }
+                        
+                        // Filter by amenity
+                        if (shouldShow && amenityFilter) {
+                            const amenities = card.getAttribute('data-amenities');
+                            if (amenities) {
+                                const amenityList = amenities.split(',').map(a => a.trim());
+                                if (!amenityList.includes(amenityFilter)) {
+                                    shouldShow = false;
+                                }
+                            } else {
+                                shouldShow = false;
+                            }
+                        }
+                        
+                        // Show or hide card
+                        if (shouldShow) {
+                            card.style.setProperty('display', 'flex', 'important');
+                            visibleCount++;
+                        } else {
+                            card.style.setProperty('display', 'none', 'important');
+                        }
+                    });
+                    
+                    // Handle no results message
+                    const roomListings = document.getElementById('roomListings');
+                    let noResultsMsg = document.getElementById('noResultsMessage');
+                    
+                    if (visibleCount === 0) {
+                        if (!noResultsMsg) {
+                            noResultsMsg = document.createElement('div');
+                            noResultsMsg.id = 'noResultsMessage';
+                            noResultsMsg.className = 'alert alert-info text-center';
+                            noResultsMsg.style.marginTop = '2rem';
+                            noResultsMsg.style.padding = '2rem';
+                            noResultsMsg.innerHTML = '<h3>No rooms found</h3><p>Try adjusting your filters to see more results.</p>';
+                            roomListings.appendChild(noResultsMsg);
+                        } else {
+                            noResultsMsg.style.display = 'block';
+                        }
+                    } else {
+                        if (noResultsMsg) {
+                            noResultsMsg.style.display = 'none';
+                        }
+                    }
+                    
+                    // Show success message
+                    if (typeof showAlert === 'function') {
+                        showAlert(`Found ${visibleCount} room(s) matching your criteria`, 'success');
+                    }
+                }, 10);
+                
+                return true;
+            } catch (error) {
+                console.error('Error applying filters:', error);
+                return false;
+            }
+        };
+        
+        window.clearFilters = function() {
+            try {
+                // Reset all filter dropdowns
+                const typeSelect = document.getElementById('filterType');
+                const priceSelect = document.getElementById('filterPrice');
+                const guestsSelect = document.getElementById('filterGuests');
+                const amenitySelect = document.getElementById('filterAmenity');
+                
+                if (typeSelect) typeSelect.value = '';
+                if (priceSelect) priceSelect.value = '';
+                if (guestsSelect) guestsSelect.value = '';
+                if (amenitySelect) amenitySelect.value = '';
+                
+                // Show all rooms by removing inline styles
+                const roomCards = document.querySelectorAll('.room-card');
+                roomCards.forEach(card => {
+                    // Completely remove inline style
+                    card.removeAttribute('style');
+                    // Set display to flex without important flag
+                    card.style.display = 'flex';
+                });
+                
+                // Remove no results message
+                const noResultsMsg = document.getElementById('noResultsMessage');
+                if (noResultsMsg) {
+                    noResultsMsg.remove();
+                }
+                
+                // CRITICAL: Ensure Apply Filters button is enabled and functional
+                const applyBtn = document.getElementById('applyFiltersBtn');
+                if (applyBtn) {
+                    applyBtn.disabled = false;
+                    applyBtn.removeAttribute('disabled');
+                    applyBtn.style.pointerEvents = 'auto';
+                    applyBtn.style.opacity = '1';
+                    applyBtn.style.cursor = 'pointer';
+                    applyBtn.classList.remove('disabled');
+                    // Re-attach click handler to be safe
+                    applyBtn.onclick = function() {
+                        window.applyFilters();
+                    };
+                }
+                
+                // Show success message
+                if (typeof showAlert === 'function') {
+                    showAlert(`Filters cleared - Showing all ${roomCards.length} rooms. Apply Filters is ready to use.`, 'info');
+                }
+                
+                // Verify all rooms are visible
+                setTimeout(function() {
+                    const visibleCards = Array.from(roomCards).filter(card => {
+                        const style = window.getComputedStyle(card);
+                        return style.display !== 'none';
+                    });
+                    console.log(`Cleared filters: ${visibleCards.length} of ${roomCards.length} rooms visible`);
+                    console.log('Apply Filters button should now be enabled');
+                }, 50);
+                
+                return true;
+            } catch (error) {
+                console.error('Error clearing filters:', error);
+                return false;
+            }
+        };
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure all rooms are visible initially
+            const roomCards = document.querySelectorAll('.room-card');
+            roomCards.forEach(card => {
+                card.removeAttribute('style');
+                card.style.display = 'flex';
+            });
+            
+            // Prevent form submission
+            const filterForm = document.getElementById('filterForm');
+            if (filterForm) {
+                filterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    window.applyFilters();
+                    return false;
+                });
+            }
+            
+            // Attach event listeners to buttons
+            const applyBtn = document.getElementById('applyFiltersBtn');
+            const clearBtn = document.getElementById('clearFiltersBtn');
+            
+            if (applyBtn) {
+                applyBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    // Ensure button is enabled
+                    this.disabled = false;
+                    this.style.pointerEvents = 'auto';
+                    this.style.opacity = '1';
+                    // Call the function
+                    window.applyFilters();
+                });
+            }
+            
+            if (clearBtn) {
+                clearBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    // Call clear function
+                    window.clearFilters();
+                    // Ensure apply button is enabled after clearing
+                    const applyBtnAfter = document.getElementById('applyFiltersBtn');
+                    if (applyBtnAfter) {
+                        applyBtnAfter.disabled = false;
+                        applyBtnAfter.style.pointerEvents = 'auto';
+                        applyBtnAfter.style.opacity = '1';
+                        applyBtnAfter.style.cursor = 'pointer';
+                    }
+                });
+            }
+        });
+        
+        // Make functions available globally without window prefix for compatibility
+        // This ensures they work with both onclick attributes and event listeners
+        if (typeof window.applyFilters === 'function') {
+            window.applyFilters = window.applyFilters;
+        }
+        if (typeof window.clearFilters === 'function') {
+            window.clearFilters = window.clearFilters;
+        }
+    </script>
+</body>
+</html>

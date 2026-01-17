@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - Hotel Booking</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .confirmation-container {
+            max-width: 800px;
+            margin: 4rem auto;
+            text-align: center;
+        }
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--success-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 3rem;
+            color: white;
+        }
+        .confirmation-details {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+            text-align: left;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .booking-id {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin: 1rem 0;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Hotel<span>Booking</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="confirmation-container">
+            <div class="success-icon">✓</div>
+            <h1>Booking Confirmed!</h1>
+            <p class="mb-2">Thank you for your booking. We've sent a confirmation email to your registered email address.</p>
+            
+            <div class="booking-id">Booking ID: #HB20241215001</div>
+
+            <div class="confirmation-details">
+                <h2 class="mb-2">Booking Details</h2>
+                
+                <div class="detail-row">
+                    <strong>Guest Name:</strong>
+                    <span>John Doe</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Room Type:</strong>
+                    <span>Deluxe Room</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Check-in:</strong>
+                    <span>December 15, 2024</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Check-out:</strong>
+                    <span>December 18, 2024</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Number of Guests:</strong>
+                    <span>2</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Number of Nights:</strong>
+                    <span>3</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Total Amount:</strong>
+                    <span class="price">$414.00</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Payment Method:</strong>
+                    <span>Credit Card ending in 3456</span>
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>Important Information:</strong><br>
+                • Check-in time: 3:00 PM<br>
+                • Check-out time: 11:00 AM<br>
+                • Please bring a valid ID for check-in<br>
+                • Free cancellation available until December 10, 2024
+            </div>
+
+            <div class="action-buttons">
+                <a href="dashboard.html" class="btn btn-primary">View My Bookings</a>
+                <a href="index.html" class="btn btn-secondary">Back to Home</a>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h3 class="mb-1">Need Help?</h3>
+                    <p>If you have any questions or need to modify your booking, please contact us:</p>
+                    <p><strong>Email:</strong> support@hotelbooking.com</p>
+                    <p><strong>Phone:</strong> +1 234 567 8900</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Hotel Booking</h3>
+                <p>Your trusted partner for comfortable stays</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="rooms.html">Rooms</a></p>
+                <p><a href="contact.html">Contact</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: info@hotelbooking.com</p>
+                <p>Phone: +1 234 567 8900</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Hotel Booking System. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        // Load booking data from sessionStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            const bookingData = JSON.parse(sessionStorage.getItem('bookingData') || '{}');
+            const guestData = JSON.parse(sessionStorage.getItem('guestData') || '{}');
+            
+            // Update guest name
+            if (guestData.firstName && guestData.lastName) {
+                const detailRows = document.querySelectorAll('.detail-row');
+                detailRows.forEach(row => {
+                    const strong = row.querySelector('strong');
+                    if (strong && strong.textContent.includes('Guest Name')) {
+                        row.querySelector('span').textContent = `${guestData.firstName} ${guestData.lastName}`;
+                    }
+                });
+            }
+            
+            // Update check-in date
+            if (bookingData.checkin) {
+                const detailRows = document.querySelectorAll('.detail-row');
+                detailRows.forEach(row => {
+                    const strong = row.querySelector('strong');
+                    if (strong && strong.textContent.includes('Check-in')) {
+                        if (typeof formatDate === 'function') {
+                            row.querySelector('span').textContent = formatDate(bookingData.checkin);
+                        } else {
+                            row.querySelector('span').textContent = new Date(bookingData.checkin).toLocaleDateString();
+                        }
+                    }
+                });
+            }
+            
+            // Update check-out date
+            if (bookingData.checkout) {
+                const detailRows = document.querySelectorAll('.detail-row');
+                detailRows.forEach(row => {
+                    const strong = row.querySelector('strong');
+                    if (strong && strong.textContent.includes('Check-out')) {
+                        if (typeof formatDate === 'function') {
+                            row.querySelector('span').textContent = formatDate(bookingData.checkout);
+                        } else {
+                            row.querySelector('span').textContent = new Date(bookingData.checkout).toLocaleDateString();
+                        }
+                    }
+                });
+            }
+            
+            // Clear session storage after showing confirmation
+            setTimeout(() => {
+                sessionStorage.removeItem('bookingData');
+                sessionStorage.removeItem('guestData');
+                sessionStorage.removeItem('paymentMethod');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

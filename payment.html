@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Hotel Booking</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .payment-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .payment-method {
+            border: 2px solid #ddd;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .payment-method:hover {
+            border-color: var(--secondary-color);
+        }
+        .payment-method.selected {
+            border-color: var(--secondary-color);
+            background: #e8f4f8;
+        }
+        .card-input-group {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1rem;
+        }
+        @media (max-width: 768px) {
+            .payment-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Hotel<span>Booking</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="mt-2 mb-2">Payment</h1>
+
+        <div class="payment-container">
+            <!-- Payment Form -->
+            <div>
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="mb-2">Payment Method</h2>
+                        
+                        <div class="payment-methods">
+                            <div class="payment-method selected" onclick="selectPayment('card')">
+                                <strong>Credit/Debit Card</strong>
+                            </div>
+                            <div class="payment-method" onclick="selectPayment('paypal')">
+                                <strong>PayPal</strong>
+                            </div>
+                            <div class="payment-method" onclick="selectPayment('bank')">
+                                <strong>Bank Transfer</strong>
+                            </div>
+                        </div>
+
+                        <form id="paymentForm" onsubmit="handlePayment(event)">
+                            <!-- Card Payment -->
+                            <div id="cardPayment">
+                                <div class="form-group">
+                                    <label for="cardNumber">Card Number *</label>
+                                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                                </div>
+                                <div class="card-input-group">
+                                    <div class="form-group">
+                                        <label for="expiry">Expiry Date *</label>
+                                        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cvv">CVV *</label>
+                                        <input type="text" id="cvv" placeholder="123" maxlength="4" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cardName">Cardholder Name *</label>
+                                    <input type="text" id="cardName" required>
+                                </div>
+                            </div>
+
+                            <!-- PayPal Payment -->
+                            <div id="paypalPayment" style="display: none;">
+                                <div class="alert alert-info">
+                                    You will be redirected to PayPal to complete your payment.
+                                </div>
+                                <div class="form-group">
+                                    <label for="paypalEmail">PayPal Email *</label>
+                                    <input type="email" id="paypalEmail" placeholder="your@email.com">
+                                </div>
+                            </div>
+
+                            <!-- Bank Transfer -->
+                            <div id="bankPayment" style="display: none;">
+                                <div class="alert alert-info">
+                                    <strong>Bank Transfer Details:</strong><br>
+                                    Account Name: Hotel Booking System<br>
+                                    Account Number: 1234567890<br>
+                                    Bank: ABC Bank<br>
+                                    SWIFT: ABCDEFGH<br><br>
+                                    Please complete the transfer and upload the receipt.
+                                </div>
+                                <div class="form-group">
+                                    <label for="receipt">Upload Transfer Receipt</label>
+                                    <input type="file" id="receipt" accept="image/*,.pdf">
+                                </div>
+                            </div>
+
+                            <div class="form-group mt-2">
+                                <label>
+                                    <input type="checkbox" required> I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>
+                                </label>
+                            </div>
+
+                            <div class="d-flex justify-between align-center mt-2">
+                                <a href="booking.html" class="btn btn-secondary">Back</a>
+                                <button type="submit" class="btn btn-success">Complete Payment</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Summary -->
+            <div>
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="mb-2">Payment Summary</h2>
+                        
+                        <div class="card mb-2">
+                            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&h=400&fit=crop" alt="Deluxe Room" class="card-img">
+                            <div class="card-body">
+                                <h3 class="card-title">Deluxe Room</h3>
+                                <p>Dec 15 - Dec 18, 2024</p>
+                                <p>2 Guests, 3 Nights</p>
+                            </div>
+                        </div>
+
+                        <div class="summary-item">
+                            <span>Room Rate</span>
+                            <span>$360.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Taxes & Fees</span>
+                            <span>$36.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Service Charge</span>
+                            <span>$18.00</span>
+                        </div>
+                        <div class="summary-item summary-total mt-2">
+                            <span>Total</span>
+                            <span>$414.00</span>
+                        </div>
+
+                        <div class="alert alert-success mt-2">
+                            <strong>Secure Payment</strong><br>
+                            Your payment information is encrypted and secure.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Hotel Booking</h3>
+                <p>Your trusted partner for comfortable stays</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="rooms.html">Rooms</a></p>
+                <p><a href="contact.html">Contact</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: info@hotelbooking.com</p>
+                <p>Phone: +1 234 567 8900</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Hotel Booking System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function selectPayment(method) {
+            // Remove selected class from all methods
+            document.querySelectorAll('.payment-method').forEach(m => {
+                m.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked method
+            event.target.closest('.payment-method').classList.add('selected');
+            
+            // Show/hide payment forms
+            document.getElementById('cardPayment').style.display = 'none';
+            document.getElementById('paypalPayment').style.display = 'none';
+            document.getElementById('bankPayment').style.display = 'none';
+            
+            if (method === 'card') {
+                document.getElementById('cardPayment').style.display = 'block';
+            } else if (method === 'paypal') {
+                document.getElementById('paypalPayment').style.display = 'block';
+            } else if (method === 'bank') {
+                document.getElementById('bankPayment').style.display = 'block';
+            }
+        }
+
+        function handlePayment(e) {
+            e.preventDefault();
+            
+            const selectedMethod = document.querySelector('.payment-method.selected');
+            if (!selectedMethod) {
+                if (typeof showAlert === 'function') {
+                    showAlert('Please select a payment method!', 'error');
+                } else {
+                    alert('Please select a payment method!');
+                }
+                return;
+            }
+            
+            // Validate based on payment method
+            if (selectedMethod.textContent.includes('Card')) {
+                const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+                const expiry = document.getElementById('expiry').value;
+                const cvv = document.getElementById('cvv').value;
+                const cardName = document.getElementById('cardName').value;
+                
+                if (!cardNumber || !expiry || !cvv || !cardName) {
+                    if (typeof showAlert === 'function') {
+                        showAlert('Please fill in all card details!', 'error');
+                    } else {
+                        alert('Please fill in all card details!');
+                    }
+                    return;
+                }
+                
+                if (cardNumber.length < 13) {
+                    if (typeof showAlert === 'function') {
+                        showAlert('Please enter a valid card number!', 'error');
+                    } else {
+                        alert('Please enter a valid card number!');
+                    }
+                    return;
+                }
+            }
+            
+            // Save payment method
+            sessionStorage.setItem('paymentMethod', selectedMethod.textContent.trim());
+            
+            if (typeof showAlert === 'function') {
+                showAlert('Processing payment...', 'info');
+                setTimeout(() => {
+                    window.location.href = 'confirmation.html';
+                }, 1500);
+            } else {
+                window.location.href = 'confirmation.html';
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

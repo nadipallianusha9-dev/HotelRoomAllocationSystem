@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Room Allocation System - Home</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Hotel<span>Booking</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn btn-primary">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to Hotel Booking</h1>
+        <p>Find your perfect room for a comfortable stay</p>
+    </section>
+
+    <!-- Search Bar -->
+    <div class="container">
+        <div class="search-bar">
+            <form class="search-form" action="rooms.html">
+                <input type="text" placeholder="Destination" required>
+                <input type="date" placeholder="Check-in" required>
+                <input type="date" placeholder="Check-out" required>
+                <select required>
+                    <option value="">Guests</option>
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4+ Guests</option>
+                </select>
+                <button type="submit" class="btn btn-primary">Search Rooms</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Featured Rooms -->
+    <div class="container">
+        <h2 class="text-center mt-3 mb-2">Featured Rooms</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&h=400&fit=crop" alt="Deluxe Room" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">Deluxe Room</h3>
+                    <p class="card-text">Spacious room with modern amenities and city view</p>
+                    <div class="price">$120/night</div>
+                    <a href="room-details.html?id=1" class="btn btn-primary">View Details</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&h=400&fit=crop" alt="Executive Suite" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">Executive Suite</h3>
+                    <p class="card-text">Luxurious suite with separate living area</p>
+                    <div class="price">$250/night</div>
+                    <a href="room-details.html?id=2" class="btn btn-primary">View Details</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&h=400&fit=crop" alt="Standard Room" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">Standard Room</h3>
+                    <p class="card-text">Comfortable room with all essential amenities</p>
+                    <div class="price">$80/night</div>
+                    <a href="room-details.html?id=3" class="btn btn-primary">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="container mt-3">
+        <h2 class="text-center mb-2">Why Choose Us?</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock customer service for your convenience</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>Best Prices</h3>
+                    <p>Competitive rates with no hidden charges</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>Easy Booking</h3>
+                    <p>Simple and secure booking process</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Hotel Booking</h3>
+                <p>Your trusted partner for comfortable stays</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="rooms.html">Rooms</a></p>
+                <p><a href="contact.html">Contact</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: info@hotelbooking.com</p>
+                <p>Phone: +1 234 567 8900</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Hotel Booking System. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

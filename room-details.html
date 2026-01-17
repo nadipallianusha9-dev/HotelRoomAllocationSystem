@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Details - Hotel Booking</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .room-detail-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .room-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .main-image {
+            grid-column: 1 / -1;
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .gallery-thumb {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .gallery-thumb:hover {
+            transform: scale(1.05);
+        }
+        .booking-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+        }
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .amenity-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .amenity-item::before {
+            content: "✓";
+            color: var(--success-color);
+            font-weight: bold;
+        }
+        @media (max-width: 768px) {
+            .room-detail-header {
+                grid-template-columns: 1fr;
+            }
+            .room-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Hotel<span>Booking</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html" class="btn btn-primary">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="room-detail-header">
+            <div>
+                <h1 class="mb-1">Deluxe Room</h1>
+                <div class="d-flex align-center gap-2 mb-2">
+                    <span class="badge badge-success">Available</span>
+                    <span>4.8 ★ (120 reviews)</span>
+                </div>
+                
+                <!-- Room Gallery -->
+                <div class="room-gallery">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&h=600&fit=crop" alt="Deluxe Room" class="main-image" id="mainImage">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&h=400&fit=crop" alt="Room View 1" class="gallery-thumb" onclick="changeImage(this.src)">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea8?w=600&h=400&fit=crop" alt="Room View 2" class="gallery-thumb" onclick="changeImage(this.src)">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&h=400&fit=crop" alt="Bathroom" class="gallery-thumb" onclick="changeImage(this.src)">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop" alt="Balcony View" class="gallery-thumb" onclick="changeImage(this.src)">
+                </div>
+
+                <!-- Room Description -->
+                <div class="card mt-2">
+                    <div class="card-body">
+                        <h2 class="mb-1">Description</h2>
+                        <p>Our Deluxe Room offers a perfect blend of comfort and elegance. This spacious room features a king-size bed, modern furnishings, and stunning city views. The room is equipped with all modern amenities to ensure a comfortable and memorable stay.</p>
+                        <p class="mt-1">The room includes a private balcony where you can enjoy your morning coffee while taking in the beautiful cityscape. The en-suite bathroom features premium fixtures and complimentary toiletries.</p>
+                    </div>
+                </div>
+
+                <!-- Amenities -->
+                <div class="card mt-2">
+                    <div class="card-body">
+                        <h2 class="mb-1">Amenities</h2>
+                        <div class="amenities-grid">
+                            <div class="amenity-item">Free WiFi</div>
+                            <div class="amenity-item">Air Conditioning</div>
+                            <div class="amenity-item">Flat Screen TV</div>
+                            <div class="amenity-item">Private Balcony</div>
+                            <div class="amenity-item">Mini Refrigerator</div>
+                            <div class="amenity-item">Coffee Maker</div>
+                            <div class="amenity-item">Safe</div>
+                            <div class="amenity-item">Work Desk</div>
+                            <div class="amenity-item">Room Service</div>
+                            <div class="amenity-item">Daily Housekeeping</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room Specifications -->
+                <div class="card mt-2">
+                    <div class="card-body">
+                        <h2 class="mb-1">Room Specifications</h2>
+                        <div class="form-row">
+                            <div>
+                                <strong>Room Size:</strong> 35 sqm
+                            </div>
+                            <div>
+                                <strong>Bed Type:</strong> King Size
+                            </div>
+                            <div>
+                                <strong>Max Guests:</strong> 2
+                            </div>
+                            <div>
+                                <strong>Floor:</strong> 5th - 10th</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Card -->
+            <div class="booking-card">
+                <h2 class="mb-1">Book This Room</h2>
+                <div class="price mb-2">$120/night</div>
+                <form onsubmit="handleBooking(event)">
+                    <div class="form-group">
+                        <label for="checkin">Check-in Date</label>
+                        <input type="date" id="checkin" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkout">Check-out Date</label>
+                        <input type="date" id="checkout" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Number of Guests</label>
+                        <select id="guests" required>
+                            <option value="1">1 Guest</option>
+                            <option value="2" selected>2 Guests</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Nights: <span id="nights">0</span></label>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Amount: <span class="price" id="total">$0</span></label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Book Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Hotel Booking</h3>
+                <p>Your trusted partner for comfortable stays</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="rooms.html">Rooms</a></p>
+                <p><a href="contact.html">Contact</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: info@hotelbooking.com</p>
+                <p>Phone: +1 234 567 8900</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Hotel Booking System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function changeImage(src) {
+            document.getElementById('mainImage').src = src;
+        }
+
+        function handleBooking(e) {
+            e.preventDefault();
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            
+            if (!checkin || !checkout) {
+                if (typeof showAlert === 'function') {
+                    showAlert('Please select check-in and check-out dates!', 'error');
+                } else {
+                    alert('Please select check-in and check-out dates!');
+                }
+                return;
+            }
+            
+            // Save booking data to sessionStorage
+            sessionStorage.setItem('bookingData', JSON.stringify({
+                checkin,
+                checkout,
+                guests: document.getElementById('guests').value,
+                roomType: 'Deluxe Room',
+                price: 120
+            }));
+            
+            window.location.href = 'booking.html';
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
